@@ -1,0 +1,55 @@
+seed: 42
+
+data:
+  num_consumers: 5000
+  num_recipes: 1200
+  start_date: "2024-01-01"
+  end_date: "2026-04-01"
+  avg_purchases_per_consumer: 38
+  recipe_view_rate: 0.55
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+
+graph:
+  min_purchases_for_edge: 1
+  add_consumer_consumer_edges: false
+  add_product_product_similarity: true
+  product_similarity_top_k: 8
+
+model:
+  hidden_dim: 96
+  num_layers: 3
+  dropout: 0.25
+  aggr: "sum"
+  consumer_feature_dim: 18
+  product_feature_dim: 24
+  ingredient_feature_dim: 7
+  nutrient_feature_dim: 4
+  recipe_feature_dim: 9
+
+training:
+  epochs: 40
+  batch_size: 4096
+  learning_rate: 0.0015
+  weight_decay: 0.00001
+  warmup_epochs: 3
+  patience: 8
+  num_neg_samples: 4
+  val_ratio: 0.10
+  test_ratio: 0.10
+  device: "cpu"  # set to "cuda" if GPU available
+  log_every: 10
+  ckpt_dir: "artifacts/checkpoints"
+
+evaluation:
+  k_values: [5, 10, 20, 50]
+  num_eval_consumers: 1000
+
+recommender:
+  default_top_k: 12
+  diversity_lambda: 0.18
+  enforce_dietary_constraints: true
+
+mlflow:
+  experiment_name: "nutrigraph-reco"
+  tracking_uri: "file:./artifacts/mlruns"
